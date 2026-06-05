@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="The World of Viraj Luthra – A personal website showcasing achievements, favourite books, AI learning journey, and more.">
+    <title>The World of Viraj Luthra</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & ROOT ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a1a;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0c0;
+            --accent-1: #7b5ea7;
+            --accent-2: #e84393;
+            --accent-3: #00cec9;
+            --accent-4: #fdcb6e;
+            --accent-5: #6c5ce7;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --font-primary: 'Outfit', sans-serif;
+            --font-secondary: 'Space Grotesk', sans-serif;
+            --nav-height: 70px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-animation .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-5);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-animation .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-2);
+            top: 50%;
+            right: -100px;
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+
+        .bg-animation .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-3);
+            bottom: -50px;
+            left: 30%;
+            animation-delay: -10s;
+            animation-duration: 22s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(50px, -80px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-30px, 60px) scale(0.95);
+            }
+
+            75% {
+                transform: translate(70px, 30px) scale(1.05);
+            }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 26, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            font-family: var(--font-secondary);
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-primary);
+            background: var(--bg-card-hover);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            min-height: 100vh;
+            padding: calc(var(--nav-height) + 60px) 40px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .section-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .section-title {
+            font-family: var(--font-secondary);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+        }
+
+        .section-title .highlight {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== INTRO SECTION ===== */
+        #intro {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .intro-content {
+            flex: 1;
+        }
+
+        .intro-visual {
+            flex: 0 0 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--accent-2);
+            border-right-color: var(--accent-5);
+            animation: spin 6s linear infinite;
+        }
+
+        .avatar-ring:nth-child(2) {
+            inset: 15px;
+            border-top-color: var(--accent-3);
+            border-left-color: var(--accent-4);
+            animation-direction: reverse;
+            animation-duration: 8s;
+        }
+
+        .avatar-inner {
+            position: absolute;
+            inset: 35px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-family: var(--font-secondary);
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .intro-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .interest-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .interest-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .interest-tag:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .dream-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 35px;
+        }
+
+        .dream-card {
+            padding: 20px;
+            border-radius: 16px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .dream-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dream-card .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .dream-card .label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .dream-card .value {
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* ===== ACHIEVEMENTS SECTION ===== */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .achievement-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .achievement-card:nth-child(1)::before {
+            background: var(--gradient-2);
+        }
+
+        .achievement-card:nth-child(2)::before {
+            background: var(--gradient-3);
+        }
+
+        .achievement-card:nth-child(3)::before {
+            background: var(--gradient-4);
+        }
+
+        .achievement-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .achievement-card:nth-child(1) .achievement-icon {
+            background: rgba(232, 67, 147, 0.15);
+        }
+
+        .achievement-card:nth-child(2) .achievement-icon {
+            background: rgba(0, 206, 201, 0.15);
+        }
+
+        .achievement-card:nth-child(3) .achievement-icon {
+            background: rgba(67, 233, 123, 0.15);
+        }
+
+        .achievement-title {
+            font-family: var(--font-secondary);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .achievement-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .achievement-rank {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 15px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .achievement-card:nth-child(1) .achievement-rank {
+            background: rgba(232, 67, 147, 0.12);
+            color: #f78fb3;
+        }
+
+        .achievement-card:nth-child(2) .achievement-rank {
+            background: rgba(0, 206, 201, 0.12);
+            color: #7efff5;
+        }
+
+        .achievement-card:nth-child(3) .achievement-rank {
+            background: rgba(67, 233, 123, 0.12);
+            color: #7bed9f;
+        }
+
+        /* ===== BOOKS SECTION ===== */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            border-radius: 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            background: var(--bg-card-hover);
+        }
+
+        .book-cover {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card:nth-child(1) .book-cover {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+        }
+
+        .book-card:nth-child(2) .book-cover {
+            background: linear-gradient(135deg, #8e44ad 0%, #c39bd3 100%);
+        }
+
+        .book-card:nth-child(3) .book-cover {
+            background: linear-gradient(135deg, #d35400 0%, #e67e22 100%);
+        }
+
+        .book-card:nth-child(4) .book-cover {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+        }
+
+        .book-cover-text {
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            padding: 20px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+            padding-top: 40px;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-title {
+            font-family: var(--font-secondary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .book-author {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .book-genre {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .book-card:nth-child(1) .book-genre {
+            background: rgba(30, 58, 95, 0.4);
+            color: #74b9ff;
+        }
+
+        .book-card:nth-child(2) .book-genre {
+            background: rgba(142, 68, 173, 0.3);
+            color: #d7bce8;
+        }
+
+        .book-card:nth-child(3) .book-genre {
+            background: rgba(211, 84, 0, 0.3);
+            color: #f0b27a;
+        }
+
+        .book-card:nth-child(4) .book-genre {
+            background: rgba(22, 160, 133, 0.3);
+            color: #76d7c4;
+        }
+
+        .book-desc {
+            margin-top: 12px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== AI SECTION ===== */
+        .timeline {
+            position: relative;
+            margin-top: 30px;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-5), var(--accent-2), var(--accent-3));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding: 24px 28px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            background: var(--bg-card-hover);
+            transform: translateX(6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -33px;
+            top: 28px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-dark);
+        }
+
+        .timeline-item:nth-child(1) .timeline-dot {
+            background: #667eea;
+            box-shadow: 0 0 12px rgba(102, 126, 234, 0.5);
+        }
+
+        .timeline-item:nth-child(2) .timeline-dot {
+            background: #f093fb;
+            box-shadow: 0 0 12px rgba(240, 147, 251, 0.5);
+        }
+
+        .timeline-item:nth-child(3) .timeline-dot {
+            background: #4facfe;
+            box-shadow: 0 0 12px rgba(79, 172, 254, 0.5);
+        }
+
+        .timeline-item:nth-child(4) .timeline-dot {
+            background: #43e97b;
+            box-shadow: 0 0 12px rgba(67, 233, 123, 0.5);
+        }
+
+        .timeline-item:nth-child(5) .timeline-dot {
+            background: #fa709a;
+            box-shadow: 0 0 12px rgba(250, 112, 154, 0.5);
+        }
+
+        .timeline-session {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item:nth-child(1) .timeline-session {
+            color: #667eea;
+        }
+
+        .timeline-item:nth-child(2) .timeline-session {
+            color: #f093fb;
+        }
+
+        .timeline-item:nth-child(3) .timeline-session {
+            color: #4facfe;
+        }
+
+        .timeline-item:nth-child(4) .timeline-session {
+            color: #43e97b;
+        }
+
+        .timeline-item:nth-child(5) .timeline-session {
+            color: #fa709a;
+        }
+
+        .timeline-title {
+            font-family: var(--font-secondary);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .timeline-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .timeline-tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+        }
+
+        /* ===== CHATBOT SECTION ===== */
+        #help {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chatbot-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            margin-top: 20px;
+            border-radius: 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            height: 500px;
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #43e97b;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        .chat-header-text h3 {
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .chat-header-text p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 10px;
+            max-width: 80%;
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        .chat-message.bot {
+            align-self: flex-start;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .chat-message.bot .chat-avatar {
+            background: var(--gradient-1);
+        }
+
+        .chat-message.user .chat-avatar {
+            background: var(--gradient-5);
+        }
+
+        .chat-bubble {
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .chat-message.bot .chat-bubble {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            border-top-left-radius: 4px;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-top-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            padding: 16px 20px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent-5);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.15);
+        }
+
+        .chat-input::placeholder {
+            color: rgba(160, 160, 192, 0.5);
+        }
+
+        .chat-send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: none;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .chat-send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 0 24px 16px;
+        }
+
+        .quick-action-btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-family: var(--font-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-action-btn:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+            border-color: var(--accent-5);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer .footer-brand {
+            font-family: var(--font-secondary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            #intro {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .intro-visual {
+                flex: none;
+            }
+
+            .interest-tags {
+                justify-content: center;
+            }
+
+            .dream-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .avatar-container {
+                width: 220px;
+                height: 220px;
+            }
+
+            .avatar-inner {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: calc(var(--nav-height) + 30px) 20px 60px;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: rgba(10, 10, 26, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 100px 30px 30px;
+                transition: right 0.3s ease;
+                border-left: 1px solid var(--glass-border);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dream-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                letter-spacing: -1px;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-message {
+                max-width: 90%;
+            }
+
+            .chatbot-container {
+                height: 450px;
+            }
+        }
+
+        /* ===== TYPING ANIMATION ===== */
+        .typing-dots {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px 0;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-secondary);
+            animation: typing 1.4s ease-in-out infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+
+            30% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">Viraj Luthra <span>// Portfolio</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#intro" class="active" id="nav-intro">Introduction</a></li>
+            <li><a href="#achievements" id="nav-achievements">Achievements</a></li>
+            <li><a href="#books" id="nav-books">Books</a></li>
+            <li><a href="#ai" id="nav-ai">AI &amp; Dev</a></li>
+            <li><a href="#help" id="nav-help">Help 🤖</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE 1: INTRODUCTION ===== -->
+    <section id="intro">
+        <div class="intro-content">
+            <div class="section-badge fade-in">
+                <span class="dot" style="background: var(--accent-2);"></span>
+                Welcome to my world
+            </div>
+            <h1 class="section-title fade-in" style="animation-delay: 0.1s;">
+                Hi, I'm <span class="highlight">Viraj Luthra</span> 👋
+            </h1>
+            <p class="intro-text fade-in" style="animation-delay: 0.2s;">
+                I'm a <strong>12-year-old</strong> student currently studying in <strong>8th grade</strong> at
+                <strong>Vasant Valley School</strong>.
+                I'm passionate about learning, creating, and dreaming big. Whether it's solving math problems, playing
+                the piano,
+                shooting hoops on the basketball court, or getting lost in a great book — I love doing it all! I also
+                enjoy <strong>singing</strong>, <strong>drawing</strong>,
+                watching <strong>Anime</strong> 🎌, and geeking out over <strong>Marvel</strong> 🦸‍♂️.
+            </p>
+            <div class="interest-tags fade-in" style="animation-delay: 0.3s;">
+                <span class="interest-tag">🎹 Piano</span>
+                <span class="interest-tag">🏀 Basketball</span>
+                <span class="interest-tag">📖 Reading</span>
+                <span class="interest-tag">🎤 Singing</span>
+                <span class="interest-tag">🎨 Drawing</span>
+                <span class="interest-tag">🎌 Anime</span>
+                <span class="interest-tag">🦸 Marvel</span>
+            </div>
+            <div class="dream-cards fade-in" style="animation-delay: 0.4s;">
+                <div class="dream-card">
+                    <div class="icon">🎓</div>
+                    <div class="label">Dream College</div>
+                    <div class="value">M.I.T.</div>
+                </div>
+                <div class="dream-card">
+                    <div class="icon">📊</div>
+                    <div class="label">MBA Goal</div>
+                    <div class="value">Harvard</div>
+                </div>
+                <div class="dream-card">
+                    <div class="icon">🚀</div>
+                    <div class="label">Ultimate Dream</div>
+                    <div class="value">Run a Business</div>
+                </div>
+            </div>
+        </div>
+        <div class="intro-visual fade-in">
+            <div class="avatar-container">
+                <div class="avatar-ring"></div>
+                <div class="avatar-ring"></div>
+                <div class="avatar-inner">VL</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 2: ACHIEVEMENTS ===== -->
+    <section id="achievements">
+        <div class="section-badge fade-in">
+            <span class="dot" style="background: var(--accent-3);"></span>
+            Milestones
+        </div>
+        <h1 class="section-title fade-in">
+            My <span class="highlight">Achievements</span> 🏆
+        </h1>
+        <p class="intro-text fade-in" style="max-width: 700px;">
+            Here are some of my proudest accomplishments so far. I believe every achievement is a stepping stone towards
+            something even greater!
+        </p>
+        <div class="achievements-grid">
+            <div class="achievement-card fade-in">
+                <div class="achievement-icon">🧠</div>
+                <div class="achievement-title">Global Mental Math Competition</div>
+                <div class="achievement-desc">
+                    Secured <strong>Rank 12</strong> and <strong>Rank 13</strong> in a prestigious global mental math
+                    competition — back to back!
+                    Competing against students from around the world and achieving these ranks was an incredible
+                    experience.
+                </div>
+                <div class="achievement-rank">🥇 Rank 12 & 13 — Global Level</div>
+            </div>
+            <div class="achievement-card fade-in">
+                <div class="achievement-icon">📐</div>
+                <div class="achievement-title">Aryabhatta Olympiad</div>
+                <div class="achievement-desc">
+                    Successfully cleared the first round of the <strong>Aryabhatta Olympiad</strong>, a competitive
+                    mathematics olympiad that tests
+                    deep mathematical reasoning and problem-solving abilities.
+                </div>
+                <div class="achievement-rank">✅ First Round Cleared</div>
+            </div>
+            <div class="achievement-card fade-in">
+                <div class="achievement-icon">🏅</div>
+                <div class="achievement-title">Top 10 Among Thousands</div>
+                <div class="achievement-desc">
+                    Achieved an outstanding <strong>Rank 9 out of 2,563 participants</strong> — placing in the top
+                    0.35%!
+                    This accomplishment reflects dedication, hard work, and a love for challenges.
+                </div>
+                <div class="achievement-rank">🔥 Rank 9 / 2,563 Participants</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 3: FAVOURITE BOOKS ===== -->
+    <section id="books">
+        <div class="section-badge fade-in">
+            <span class="dot" style="background: var(--accent-4);"></span>
+            Reading List
+        </div>
+        <h1 class="section-title fade-in">
+            My Favourite <span class="highlight">Books</span> 📚
+        </h1>
+        <p class="intro-text fade-in" style="max-width: 700px;">
+            Books have the power to transport you to different worlds. Here are some of my all-time favourites that I
+            highly recommend!
+        </p>
+        <div class="books-grid">
+            <div class="book-card fade-in">
+                <div class="book-cover">
+                    ⚡
+                    <div class="book-cover-text">Percy Jackson &amp; Heroes of Olympus</div>
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Percy Jackson & Heroes of Olympus</div>
+                    <div class="book-author">by Rick Riordan</div>
+                    <span class="book-genre">Fantasy / Mythology</span>
+                    <div class="book-desc">An epic adventure through Greek and Roman mythology with demigods, quests,
+                        and unforgettable friendships. Absolutely thrilling from start to finish!</div>
+                </div>
+            </div>
+            <div class="book-card fade-in">
+                <div class="book-cover">
+                    🗣️
+                    <div class="book-cover-text">Pottymouth &amp; Stoopid</div>
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Pottymouth and Stoopid</div>
+                    <div class="book-author">by James Patterson</div>
+                    <span class="book-genre">Humour / Middle Grade</span>
+                    <div class="book-desc">A hilarious and heartwarming story about two best friends who are unfairly
+                        labeled by their classmates. It teaches that people are more than their reputations!</div>
+                </div>
+            </div>
+            <div class="book-card fade-in">
+                <div class="book-cover">
+                    🦊
+                    <div class="book-cover-text">Fantastic Mr Fox</div>
+                </div>
+                <div class="book-info">
+                    <div class="book-title">Fantastic Mr Fox</div>
+                    <div class="book-author">by Roald Dahl</div>
+                    <span class="book-genre">Children's Classic</span>
+                    <div class="book-desc">The brilliant Mr Fox outsmarts three mean farmers in this classic tale of
+                        wit, courage, and family. A timeless Roald Dahl masterpiece!</div>
+                </div>
+            </div>
+            <div class="book-card fade-in">
+                <div class="book-cover">
+                    🔍
+                    <div class="book-cover-text">The Famous Five</div>
+                </div>
+                <div class="book-info">
+                    <div class="book-title">The Famous Five</div>
+                    <div class="book-author">by Enid Blyton</div>
+                    <span class="book-genre">Adventure / Mystery</span>
+                    <div class="book-desc">Join Julian, Dick, Anne, George, and Timmy the dog on exciting adventures
+                        filled with mysteries, secret passages, and hidden treasures!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 4: AI PRODUCT DEVELOPMENT ===== -->
+    <section id="ai">
+        <div class="section-badge fade-in">
+            <span class="dot" style="background: var(--accent-5);"></span>
+            Rancho Labs
+        </div>
+        <h1 class="section-title fade-in">
+            AI Product <span class="highlight">Development</span> 🤖
+        </h1>
+        <p class="intro-text fade-in" style="max-width: 700px;">
+            My journey into the world of Artificial Intelligence and product development through <strong>Rancho
+                Labs</strong> — from understanding AI basics to building real projects!
+        </p>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-session">Session 1</div>
+                <div class="timeline-title">Basics of AI & Generative AI</div>
+                <div class="timeline-desc">
+                    Started with the fundamentals — understanding what AI is, exploring different types of AI, and
+                    getting hands-on
+                    experience with generating images, audio, and videos using AI tools. This session opened my eyes to
+                    the incredible
+                    possibilities of artificial intelligence!
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">AI Fundamentals</span>
+                    <span class="timeline-tag">Image Generation</span>
+                    <span class="timeline-tag">Audio & Video AI</span>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-session">Session 2</div>
+                <div class="timeline-title">Python Programming</div>
+                <div class="timeline-desc">
+                    Dived into the basics of Python coding using Visual Studio Code. Learned how to write scripts,
+                    understand
+                    programming logic, and build the foundation needed for working with AI and automation tools.
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">Python</span>
+                    <span class="timeline-tag">VS Code</span>
+                    <span class="timeline-tag">Basic Coding</span>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-session">Session 3</div>
+                <div class="timeline-title">Git, GitHub & Prompt Engineering</div>
+                <div class="timeline-desc">
+                    Learned about version control with Git and GitHub — how to manage code, collaborate, and transfer
+                    projects to repositories.
+                    Also explored the art of prompt engineering to communicate effectively with AI models.
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">Git</span>
+                    <span class="timeline-tag">GitHub</span>
+                    <span class="timeline-tag">Prompt Engineering</span>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-session">Session 4</div>
+                <div class="timeline-title">Websites & Apps with Vibe Coding</div>
+                <div class="timeline-desc">
+                    Explored the exciting world of building websites and applications using vibe coding techniques.
+                    Learned how to bring ideas to life through creative coding and modern web development approaches.
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">Web Development</span>
+                    <span class="timeline-tag">App Building</span>
+                    <span class="timeline-tag">Vibe Coding</span>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-session">Session 5</div>
+                <div class="timeline-title">Mastering Antigravity</div>
+                <div class="timeline-desc">
+                    The final session focused on learning how to use Antigravity — a powerful AI coding assistant.
+                    Learned how to leverage AI tools to write code more efficiently, debug problems, and build projects
+                    faster than ever!
+                </div>
+                <div class="timeline-tags">
+                    <span class="timeline-tag">Antigravity</span>
+                    <span class="timeline-tag">AI Assistance</span>
+                    <span class="timeline-tag">Productivity</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAGE 5: HELP CHATBOT ===== -->
+    <section id="help">
+        <div class="section-badge fade-in">
+            <span class="dot" style="background: var(--accent-2);"></span>
+            AI Assistant
+        </div>
+        <h1 class="section-title fade-in">
+            Need <span class="highlight">Help?</span> 💬
+        </h1>
+        <p class="intro-text fade-in" style="max-width: 700px;">
+            Ask me anything about Viraj! This AI chatbot knows all about my interests, achievements, and journey.
+        </p>
+        <div class="chatbot-container fade-in">
+            <div class="chat-header">
+                <div class="chat-status-dot"></div>
+                <div class="chat-header-text">
+                    <h3>Viraj's AI Assistant</h3>
+                    <p>Online — Ask me anything!</p>
+                </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot">
+                    <div class="chat-avatar">🤖</div>
+                    <div class="chat-bubble">
+                        Hey there! 👋 I'm Viraj's AI assistant. Feel free to ask me anything about Viraj — his hobbies,
+                        achievements, favourite books, or his AI learning journey. How can I help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="quick-actions" id="quickActions">
+                <button class="quick-action-btn" onclick="sendQuickMessage('What are Viraj\'s hobbies?')">🎯
+                    Hobbies</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('Tell me about his achievements')">🏆
+                    Achievements</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('What books does he recommend?')">📚
+                    Books</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('What did he learn at Rancho Labs?')">🤖 AI
+                    Journey</button>
+                <button class="quick-action-btn" onclick="sendQuickMessage('What are his future goals?')">🚀
+                    Goals</button>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type your question here..."
+                    onkeydown="if(event.key==='Enter')sendMessage()">
+                <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">The World of Viraj Luthra</div>
+        <p>Made with ❤️ and a lot of curiosity · © 2026</p>
+    </footer>
+
+    <script>
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ===== MOBILE MENU =====
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+            document.getElementById('hamburger').classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('active');
+            });
+        });
+
+        // ===== ACTIVE NAV LINK =====
+        const sections = document.querySelectorAll('section');
+        const navLinksAll = document.querySelectorAll('.nav-links a');
+
+        const observerNav = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinksAll.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`#nav-${entry.target.id}`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        sections.forEach(section => observerNav.observe(section));
+
+        // ===== FADE IN ON SCROLL =====
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observerFade = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        fadeElements.forEach(el => observerFade.observe(el));
+
+        // ===== CHATBOT LOGIC =====
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+
+        const knowledgeBase = {
+            hobbies: {
+                keywords: ['hobby', 'hobbies', 'interests', 'like', 'enjoy', 'fun', 'free time', 'passion', 'do for fun'],
+                response: "Viraj has so many awesome hobbies! 🎉 He loves playing the 🎹 Piano, shooting hoops on the 🏀 Basketball court, 📖 Reading books, 🎤 Singing, and 🎨 Drawing. He's also a big fan of Anime 🎌 and Marvel 🦸‍♂️. Talk about a well-rounded kid!"
+            },
+            achievements: {
+                keywords: ['achievement', 'achievements', 'accomplish', 'award', 'rank', 'competition', 'won', 'medal', 'olympiad', 'math'],
+                response: "Viraj has some truly impressive achievements! 🏆\n\n🧠 He got Rank 12 and Rank 13 in a Global Mental Math Competition — back to back!\n📐 He cleared the first round of the Aryabhatta Olympiad.\n🏅 He achieved Rank 9 out of 2,563 participants — that's the top 0.35%!\n\nPretty amazing for a 12-year-old, right?"
+            },
+            books: {
+                keywords: ['book', 'books', 'read', 'reading', 'recommend', 'favourite book', 'favorite book', 'novel'],
+                response: "Viraj is a true bookworm! 📚 Here are his top recommendations:\n\n⚡ Percy Jackson & Heroes of Olympus by Rick Riordan — epic mythology adventures!\n🗣️ Pottymouth & Stoopid by James Patterson — hilarious and heartwarming!\n🦊 Fantastic Mr Fox by Roald Dahl — a timeless classic!\n🔍 The Famous Five by Enid Blyton — mystery and adventure at its best!\n\nAll of these are absolutely worth reading!"
+            },
+            ai: {
+                keywords: ['ai', 'artificial intelligence', 'rancho', 'rancho labs', 'coding', 'python', 'github', 'antigravity', 'vibe', 'session', 'learn', 'development', 'product'],
+                response: "Viraj has been learning AI Product Development at Rancho Labs! 🤖\n\n📌 Session 1: Basics of AI — types of AI, generating images, audio & videos\n📌 Session 2: Python coding on Visual Studio Code\n📌 Session 3: Git, GitHub & Prompt Engineering\n📌 Session 4: Building websites/apps with Vibe Coding\n📌 Session 5: Learning to use Antigravity AI\n\nHe's building real skills for the future!"
+            },
+            school: {
+                keywords: ['school', 'class', 'grade', 'study', 'student', 'education', 'vasant'],
+                response: "Viraj is currently a student at Vasant Valley School 🏫, studying in 8th grade. He's 12 years old and absolutely loves learning new things!"
+            },
+            goals: {
+                keywords: ['goal', 'goals', 'dream', 'future', 'want', 'plan', 'mit', 'harvard', 'college', 'university', 'business', 'mba', 'career'],
+                response: "Viraj has BIG dreams! 🚀\n\n🎓 He wants to go to M.I.T. for college — one of the best in the world!\n📊 Then pursue an MBA from Harvard Business School!\n💼 His ultimate goal? To run a successful business!\n\nWith his talent and determination, the sky's the limit!"
+            },
+            name: {
+                keywords: ['name', 'who', 'about', 'viraj', 'tell me about', 'introduce'],
+                response: "His name is Viraj Luthra! ✨ He's a 12-year-old 8th grader at Vasant Valley School. He's passionate about music, sports, art, reading, and technology. He dreams of going to M.I.T. and Harvard, and eventually running his own business. He's one talented kid! 😊"
+            },
+            age: {
+                keywords: ['age', 'old', 'how old', 'birthday'],
+                response: "Viraj is 12 years old! 🎂 He's currently in 8th grade at Vasant Valley School."
+            },
+            anime: {
+                keywords: ['anime', 'manga', 'japanese', 'cartoon'],
+                response: "Yes! Viraj is an anime fan! 🎌 He loves watching anime in his free time. It's one of his favourite things to do alongside watching Marvel movies and shows! 🦸‍♂️"
+            },
+            marvel: {
+                keywords: ['marvel', 'superhero', 'avengers', 'mcu', 'spider', 'iron man'],
+                response: "Viraj is a huge Marvel fan! 🦸‍♂️ He loves the Marvel Cinematic Universe and superhero stories. Combined with his love for anime, he's got great taste in entertainment!"
+            },
+            greeting: {
+                keywords: ['hello', 'hi', 'hey', 'sup', 'good morning', 'good evening', 'greetings'],
+                response: "Hello there! 👋 Welcome to Viraj's world! How can I help you today? Feel free to ask about his hobbies, achievements, favourite books, or his AI learning journey!"
+            },
+            thanks: {
+                keywords: ['thank', 'thanks', 'appreciate', 'helpful', 'great', 'awesome', 'cool'],
+                response: "You're welcome! 😊 Happy to help! If you have any more questions about Viraj, feel free to ask anytime! 🌟"
+            }
+        };
+
+        function findResponse(input) {
+            const lower = input.toLowerCase().trim();
+
+            let bestMatch = null;
+            let bestScore = 0;
+
+            for (const [key, data] of Object.entries(knowledgeBase)) {
+                let score = 0;
+                for (const keyword of data.keywords) {
+                    if (lower.includes(keyword)) {
+                        score += keyword.length;
+                    }
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMatch = data.response;
+                }
+            }
+
+            if (bestMatch) return bestMatch;
+
+            const fallbacks = [
+                "Hmm, I'm not sure about that! 🤔 Try asking about Viraj's hobbies, achievements, favourite books, or his AI journey at Rancho Labs!",
+                "That's a great question, but I might not have the answer! 😅 I know a lot about Viraj's interests, accomplishments, and learning journey. Ask me about those!",
+                "I'm still learning! 📖 I can help you with info about Viraj's hobbies, school achievements, book recommendations, and his AI product development experience. Give it a try!"
+            ];
+            return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            messageDiv.innerHTML = `
+                <div class="chat-avatar">${sender === 'bot' ? '🤖' : '👤'}</div>
+                <div class="chat-bubble">${text.replace(/\n/g, '<br>')}</div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-message bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-bubble">
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            chatInput.value = '';
+
+            addTypingIndicator();
+
+            const delay = 600 + Math.random() * 800;
+            setTimeout(() => {
+                removeTypingIndicator();
+                const response = findResponse(text);
+                addMessage(response, 'bot');
+            }, delay);
+        }
+
+        function sendQuickMessage(text) {
+            chatInput.value = text;
+            sendMessage();
+        }
+    </script>
+</body>
+
+</html>
